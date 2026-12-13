@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lista zakupów</title>
+  <title>{{APP_NAME}}</title>
   <style>
     body { font-family: sans-serif; max-width: 480px; margin: 8vh auto; padding: 0 16px; }
     h1 { text-align: center; }
@@ -17,10 +17,12 @@
     li button { border: none; background: none; color: #b00; font-size: 1.2em; }
     #status { color: #b00; min-height: 1.4em; text-align: center; }
     #count { color: #666; text-align: center; }
+    #info { margin: 3em auto 0; border-collapse: collapse; font-size: 0.85em; color: #666; }
+    #info th, #info td { padding: 3px 12px; text-align: left; }
   </style>
 </head>
 <body>
-  <h1>Lista zakupów</h1>
+  <h1>{{APP_NAME}}</h1>
   <form id="form">
     <input type="text" id="name" placeholder="Co kupić?" maxlength="100" autocomplete="off" required>
     <button type="submit">Dodaj</button>
@@ -28,6 +30,11 @@
   <p id="status"></p>
   <ul id="list"></ul>
   <p id="count"></p>
+
+
+  <table id="info">
+      {{INFO_ROWS}}
+  </table>
 
   <script>
     'use strict';

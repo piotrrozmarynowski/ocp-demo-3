@@ -27,6 +27,12 @@ spec:
           image: ocp-demo-3-frontend:latest
           ports:
             - containerPort: 8080
+          env:
+            - name: APP_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: ocp-demo-3-config
+                  key: APP_NAME
           readinessProbe:
             httpGet:
               path: /healthz
