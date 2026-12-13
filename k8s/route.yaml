@@ -1,9 +1,6 @@
-# Dwa Route'y na TYM SAMYM hoście, rozdzielone ścieżką:
-#   /     -> frontend (strona)
-#   /api  -> backend (JSON)
-# Dzięki temu przeglądarka widzi jedną domenę: bez CORS i bez proxy w frontendzie.
-# Host jest wpisany na sztywno - na innym klastrze zmień domenę
-# (sprawdź: oc get ingresses.config/cluster -o jsonpath='{.spec.domain}').
+# Route tylko dla frontendu. Backend nie ma Route, więc jest niewidoczny spoza klastra:
+# strona woła /api/... we frontendzie, a ten przekazuje żądania do Service backendu.
+# Host jest nadawany automatycznie (oc get routes).
 apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
@@ -12,30 +9,9 @@ metadata:
     app: ocp-demo-3
     component: frontend
 spec:
-  host: ocp-demo-3.apps-crc.testing
-  path: /
   to:
     kind: Service
     name: ocp-demo-3-frontend
-  port:
-    targetPort: http
-  tls:
-    termination: edge
-    insecureEdgeTerminationPolicy: Redirect
----
-apiVersion: route.openshift.io/v1
-kind: Route
-metadata:
-  name: ocp-demo-3-backend
-  labels:
-    app: ocp-demo-3
-    component: backend
-spec:
-  host: ocp-demo-3.apps-crc.testing
-  path: /api
-  to:
-    kind: Service
-    name: ocp-demo-3-backend
   port:
     targetPort: http
   tls:
