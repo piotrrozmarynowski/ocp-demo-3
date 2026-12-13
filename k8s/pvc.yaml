@@ -1,0 +1,14 @@
+# Zasób dyskowy na dane listy zakupów. Montowany w backendzie w /data.
+# Bez storageClassName klaster użyje domyślnej klasy (na CRC: crc-csi-hostpath-provisioner).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ocp-demo-3-data
+  labels:
+    app: ocp-demo-3
+spec:
+  accessModes:
+    - ReadWriteOnce            # jeden węzeł naraz - dlatego backend ma 1 replikę
+  resources:
+    requests:
+      storage: 100Mi

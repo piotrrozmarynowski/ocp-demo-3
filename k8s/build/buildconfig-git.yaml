@@ -1,0 +1,50 @@
+# Opcjonalnie: build z repozytorium Git zamiast buildu binarnego z lokalnego katalogu.
+# Zmień uri na swoje repo. Nie jest stosowany przez `oc apply -f k8s/` (podkatalog).
+#   oc apply -f k8s/build/buildconfig-git.yaml
+#   oc start-build ocp-demo-3-backend --follow
+#   oc start-build ocp-demo-3-frontend --follow
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: ocp-demo-3-backend
+  labels:
+    app: ocp-demo-3
+    component: backend
+spec:
+  source:
+    type: Git
+    git:
+      uri: https://github.com/piotrrozmarynowski/ocp-demo-3.git
+    contextDir: backend
+  strategy:
+    type: Docker
+    dockerStrategy: {}
+  output:
+    to:
+      kind: ImageStreamTag
+      name: ocp-demo-3-backend:latest
+  triggers:
+    - type: ConfigChange
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: ocp-demo-3-frontend
+  labels:
+    app: ocp-demo-3
+    component: frontend
+spec:
+  source:
+    type: Git
+    git:
+      uri: https://github.com/piotrrozmarynowski/ocp-demo-3.git
+    contextDir: frontend
+  strategy:
+    type: Docker
+    dockerStrategy: {}
+  output:
+    to:
+      kind: ImageStreamTag
+      name: ocp-demo-3-frontend:latest
+  triggers:
+    - type: ConfigChange
