@@ -1,0 +1,66 @@
+# Warstwa danych: PostgreSQL w osobnym podzie. Nie ma Route, więc nie jest widoczny z zewnątrz.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ocp-demo-3-db
+  labels:
+    app: ocp-demo-3
+    component: db
+spec:
+  replicas: 1                  # jeden proces bazy na jednym PVC
+  strategy:
+    type: Recreate             # stary pod zwalnia wolumen, zanim wystartuje nowy
+  selector:
+    matchLabels:
+      app: ocp-demo-3
+      component: db
+  template:
+    metadata:
+      labels:
+        app: ocp-demo-3
+        component: db
+    spec:
+      containers:
+        - name: db
+          # Obraz z namespace openshift (tag 15-el9 = rhel9/postgresql-15).
+          image: image-registry.openshift-image-registry.svc:5000/openshift/postgresql:15-el9
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRESQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: ocp-demo-3-db
+                  key: POSTGRESQL_USER
+            - name: POSTGRESQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ocp-demo-3-db
+                  key: POSTGRESQL_PASSWORD
+            - name: POSTGRESQL_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: ocp-demo-3-db
+                  key: POSTGRESQL_DATABASE
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/pgsql/data
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-h", "127.0.0.1"]
+            initialDelaySeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: 5432
+            initialDelaySeconds: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: ocp-demo-3-data

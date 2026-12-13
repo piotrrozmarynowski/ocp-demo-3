@@ -1,21 +1,9 @@
 apiVersion: image.openshift.io/v1
 kind: ImageStream
 metadata:
-  name: ocp-demo-3-backend
+  name: ocp-demo-3-app
   labels:
     app: ocp-demo-3
-    component: backend
-spec:
-  lookupPolicy:
-    local: true
----
-apiVersion: image.openshift.io/v1
-kind: ImageStream
-metadata:
-  name: ocp-demo-3-frontend
-  labels:
-    app: ocp-demo-3
-    component: frontend
 spec:
   lookupPolicy:
     local: true

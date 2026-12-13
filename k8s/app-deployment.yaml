@@ -1,0 +1,71 @@
+# Warstwa GUI: jedna aplikacja serwuje stronę i API (/api/items), dane trzyma w PostgreSQL.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ocp-demo-3-app
+  labels:
+    app: ocp-demo-3
+    component: app
+  annotations:
+    # Nowy obraz w ImageStream ocp-demo-3-app:latest = automatyczny rollout.
+    image.openshift.io/triggers: >-
+      [{"from":{"kind":"ImageStreamTag","name":"ocp-demo-3-app:latest"},
+        "fieldPath":"spec.template.spec.containers[?(@.name==\"app\")].image"}]
+spec:
+  replicas: 2                  # aplikacja jest bezstanowa (dane w bazie), więc można skalować
+  selector:
+    matchLabels:
+      app: ocp-demo-3
+      component: app
+  template:
+    metadata:
+      labels:
+        app: ocp-demo-3
+        component: app
+    spec:
+      containers:
+        - name: app
+          image: ocp-demo-3-app:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_NAME            # z ConfigMap
+              valueFrom:
+                configMapKeyRef:
+                  name: ocp-demo-3-config
+                  key: APP_NAME
+            - name: PGHOST              # adres bazy = nazwa Service w klastrze
+              value: ocp-demo-3-db
+            - name: PGPORT
+              value: "5432"
+            - name: PGDATABASE          # dane dostępowe z Secretu
+              valueFrom:
+                secretKeyRef:
+                  name: ocp-demo-3-db
+                  key: POSTGRESQL_DATABASE
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: ocp-demo-3-db
+                  key: POSTGRESQL_USER
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ocp-demo-3-db
+                  key: POSTGRESQL_PASSWORD
+          readinessProbe:               # gotowy dopiero, gdy baza odpowiada
+            httpGet:
+              path: /healthz
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: 8080
+            initialDelaySeconds: 10
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi

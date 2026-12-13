@@ -1,17 +1,17 @@
-# Route tylko dla frontendu. Backend nie ma Route, więc jest niewidoczny spoza klastra:
-# strona woła /api/... we frontendzie, a ten przekazuje żądania do Service backendu.
-# Host jest nadawany automatycznie (oc get routes).
+# Jedyny element wystawiony na zewnątrz: aplikacja (strona + /api/items).
+# Baza danych nie ma Route i jest dostępna tylko z klastra.
+# Host jest nadawany automatycznie (oc get route).
 apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
-  name: ocp-demo-3-frontend
+  name: ocp-demo-3-app
   labels:
     app: ocp-demo-3
-    component: frontend
+    component: app
 spec:
   to:
     kind: Service
-    name: ocp-demo-3-frontend
+    name: ocp-demo-3-app
   port:
     targetPort: http
   tls:

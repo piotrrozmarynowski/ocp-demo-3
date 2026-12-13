@@ -1,0 +1,16 @@
+{
+  "name": "ocp-demo-3",
+  "version": "1.0.0",
+  "description": "Aplikacja demo do OpenShift: lista zakupów (GUI + API w jednym podzie) z bazą PostgreSQL w osobnym podzie",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

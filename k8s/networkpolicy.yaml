@@ -1,15 +1,15 @@
-# Do backendu mogą łączyć się tylko pody frontendu (port 8080).
+# Do bazy mogą łączyć się tylko pody aplikacji (port 5432).
 # Inne pody, także z innych projektów, są odrzucane.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: ocp-demo-3-backend-only-from-frontend
+  name: ocp-demo-3-db-only-from-app
   labels:
     app: ocp-demo-3
 spec:
   podSelector:
     matchLabels:
-      component: backend
+      component: db
   policyTypes:
     - Ingress
   ingress:
@@ -17,7 +17,7 @@ spec:
         - podSelector:
             matchLabels:
               app: ocp-demo-3
-              component: frontend
+              component: app
       ports:
         - protocol: TCP
-          port: 8080
+          port: 5432
