@@ -18,6 +18,4 @@ oc start-build ocp-demo-3-backend --from-dir=backend --follow
 
 oc new-build --name=ocp-demo-3-frontend --binary --strategy=docker
 oc start-build ocp-demo-3-frontend --from-dir=frontend --follow
-
-oc get routes
 ```
