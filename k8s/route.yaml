@@ -1,6 +1,4 @@
 # Jedyny element wystawiony na zewnątrz: aplikacja (strona + /api/items).
-# Baza danych nie ma Route i jest dostępna tylko z klastra.
-# Host jest nadawany automatycznie (oc get route).
 apiVersion: route.openshift.io/v1
 kind: Route
 metadata:

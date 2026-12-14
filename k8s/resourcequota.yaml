@@ -1,0 +1,18 @@
+# Limit zasobów dla całego projektu (namespace). Chroni jeden węzeł CRC przed
+# zajęciem całej pamięci i dysku przez ten projekt.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: ocp-demo-3-quota
+  labels:
+    app: ocp-demo-3
+spec:
+  hard:
+    pods: "6"
+    requests.cpu: 500m
+    requests.memory: 1Gi
+    limits.cpu: "3"
+    limits.memory: 3Gi
+    persistentvolumeclaims: "2"
+    requests.storage: 5Gi
+    services: "5"

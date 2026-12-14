@@ -1,7 +1,4 @@
-# Konfiguracja aplikacji. Frontend czyta APP_NAME jako zmienną środowiskową (configMapKeyRef).
-# Zmienne środowiskowe są wczytywane przy starcie poda, więc po zmianie wartości zrób:
-#   oc apply -f k8s/configmap.yaml
-#   oc rollout restart deployment/ocp-demo-3-frontend
+# Konfiguracja aplikacji. 
 apiVersion: v1
 kind: ConfigMap
 metadata:

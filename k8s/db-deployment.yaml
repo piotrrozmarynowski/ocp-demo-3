@@ -1,4 +1,4 @@
-# Warstwa danych: PostgreSQL w osobnym podzie. Nie ma Route, więc nie jest widoczny z zewnątrz.
+# Warstwa danych: PostgreSQL w osobnym podzie. 
 apiVersion: apps/v1
 kind: Deployment
 metadata:

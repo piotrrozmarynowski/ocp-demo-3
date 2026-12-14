@@ -1,5 +1,5 @@
 # Zasób dyskowy na dane PostgreSQL. Montowany w podzie bazy w /var/lib/pgsql/data.
-# Bez storageClassName klaster użyje domyślnej klasy (na CRC: crc-csi-hostpath-provisioner).
+# Bez storageClassName klaster użyje domyślnej klasy 
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

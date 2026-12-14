@@ -1,0 +1,19 @@
+# Domyślne requests/limits dla kontenerów bez własnych wartości, 
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: ocp-demo-3-limits
+  labels:
+    app: ocp-demo-3
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 100m
+        memory: 256Mi
+      default:
+        cpu: "1"
+        memory: 1Gi          # build z npm ci potrzebuje więcej niż aplikacja
+      max:
+        cpu: "2"
+        memory: 2Gi
