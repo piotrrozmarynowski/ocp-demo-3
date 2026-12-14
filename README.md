@@ -18,3 +18,4 @@ oc start-build ocp-demo-3-app --from-dir=app --follow
 
 oc get route ocp-demo-3-app
 ```
+

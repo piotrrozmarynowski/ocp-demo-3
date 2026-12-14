@@ -147,6 +147,14 @@ async function handle(req, res) {
     }
   }
 
+  // Demo: kończy proces Node.js z kodem 1. 
+  if (pathname === '/api/kill') {
+    if (method !== 'POST') return send(res, 405, { error: 'Metoda niedozwolona' });
+    console.log(`killApp: kończę proces na żądanie (pod ${os.hostname()})`);
+    res.on('finish', () => process.exit(1));
+    return send(res, 202, { pod: os.hostname() });
+  }
+
   if (pathname === '/api/items') {
     if (method === 'GET') {
       const { rows } = await pool.query('SELECT id, name, done FROM items ORDER BY created_at, id');

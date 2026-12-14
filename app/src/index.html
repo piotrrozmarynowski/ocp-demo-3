@@ -19,6 +19,8 @@
     #count { color: #666; text-align: center; }
     #info { margin: 3em auto 0; border-collapse: collapse; font-size: 0.85em; color: #666; }
     #info th, #info td { padding: 3px 12px; text-align: left; }
+    #kill { display: block; margin: 1.5em auto 0; background: #b00; color: #fff; border: none; border-radius: 4px; }
+    #kill:disabled { opacity: 0.5; cursor: default; }
   </style>
 </head>
 <body>
@@ -35,6 +37,8 @@
   <table id="info">
       {{INFO_ROWS}}
   </table>
+
+  <button type="button" id="kill" title="Kończy proces Node.js w tym podzie, kontener zostanie uruchomiony ponownie">killApp</button>
 
   <script>
     'use strict';
@@ -108,6 +112,22 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name }),
       })).then((ok) => { if (ok) nameInput.value = ''; });
+    });
+
+    // killApp: proces w tym podzie kończy się, a OpenShift uruchamia kontener od nowa.
+    // Po chwili odświeżamy stronę (ruch może trafić do drugiej repliki).
+    const kill = document.getElementById('kill');
+    kill.addEventListener('click', async () => {
+      if (!confirm('Zabić aplikację w tym podzie? Kontener zostanie zrestartowany.')) return;
+      kill.disabled = true;
+      try {
+        const { pod } = await call('/api/kill', { method: 'POST' });
+        status.style.color = '#666';
+        status.textContent = `Pod ${pod} kończy działanie, odświeżam stronę...`;
+      } catch (err) {
+        status.textContent = `Nie udało się: ${err.message}`;
+      }
+      setTimeout(() => location.reload(), 4000);
     });
 
     run(() => Promise.resolve());
