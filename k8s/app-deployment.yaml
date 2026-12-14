@@ -34,8 +34,8 @@ spec:
                 configMapKeyRef:
                   name: ocp-demo-3-config
                   key: APP_NAME
-            - name: PGHOST              # adres bazy = nazwa Service w klastrze
-              value: ocp-demo-3-db
+            - name: PGHOST              # stały adres poda bazy (StatefulSet + headless Service)
+              value: ocp-demo-3-db-0.ocp-demo-3-db
             - name: PGPORT
               value: "5432"
             - name: PGDATABASE          # dane dostępowe z Secretu

@@ -1,15 +1,17 @@
-# Warstwa danych: PostgreSQL w osobnym podzie. 
+# Warstwa danych: PostgreSQL w osobnym podzie, jako StatefulSet.
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: ocp-demo-3-db
   labels:
     app: ocp-demo-3
     component: db
 spec:
-  replicas: 1                  # jeden proces bazy na jednym PVC
-  strategy:
-    type: Recreate             # stary pod zwalnia wolumen, zanim wystartuje nowy
+  serviceName: ocp-demo-3-db   # headless Service z service.yaml (stałe adresy DNS podów)
+  replicas: 1                  # jeden proces bazy na jednym PVC; nie skaluj, to nie replikacja
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain        # PVC zostaje po usunięciu StatefulSetu
+    whenScaled: Retain         # PVC zostaje po zmniejszeniu liczby replik
   selector:
     matchLabels:
       app: ocp-demo-3
@@ -60,7 +62,17 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
-      volumes:
-        - name: data
-          persistentVolumeClaim:
-            claimName: ocp-demo-3-data
+  # Szablon PVC: dla poda ocp-demo-3-db-0 powstaje data-ocp-demo-3-db-0.
+  # Bez storageClassName klaster użyje domyślnej klasy (na CRC: crc-csi-hostpath-provisioner).
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+        labels:
+          app: ocp-demo-3
+          component: db
+      spec:
+        accessModes:
+          - ReadWriteOnce      # jeden węzeł naraz
+        resources:
+          requests:
+            storage: 1Gi

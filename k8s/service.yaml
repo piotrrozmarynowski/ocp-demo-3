@@ -15,7 +15,6 @@ spec:
       targetPort: 8080
       protocol: TCP
 ---
-# Nazwa tego Service (ocp-demo-3-db) jest adresem bazy dla aplikacji (PGHOST).
 apiVersion: v1
 kind: Service
 metadata:
@@ -24,6 +23,7 @@ metadata:
     app: ocp-demo-3
     component: db
 spec:
+  clusterIP: None
   selector:
     app: ocp-demo-3
     component: db
